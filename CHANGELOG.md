@@ -6,9 +6,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
-*  `FEAT`: add an option to persist CollapsibleEntries open state in the layout state. ([#573](https://github.com/bpmn-io/properties-panel/pull/573))
-
-*  `FEAT`: Add an option to persist CollapsibleEntries open state in the layout state.
+*  `FEAT`: add an option to persist CollapsibleEntries open state in the layout state. ([#574](https://github.com/bpmn-io/properties-panel/pull/574))
 
 ## 3.60.2
 
