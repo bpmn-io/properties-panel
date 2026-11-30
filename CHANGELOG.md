@@ -6,6 +6,10 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+*  `FEAT`: add an option to persist CollapsibleEntries open state in the layout state. ([#573](https://github.com/bpmn-io/properties-panel/pull/573))
+
+*  `FEAT`: Add an option to persist CollapsibleEntries open state in the layout state.
+
 ## 3.60.2
 
 * `FIX`: do not crash when IntersectionObserver is unavailable ([#572](https://github.com/bpmn-io/properties-panel/pull/572))
