@@ -1,0 +1,99 @@
+{
+  "name": "@bpmn-io/properties-panel",
+  "version": "3.60.2",
+  "description": "Library for creating bpmn-io properties panels.",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "files": [
+    "dist",
+    "assets",
+    "preact"
+  ],
+  "scripts": {
+    "all": "run-s lint lint:theme clean build test test:distro",
+    "clean": "del-cli preact dist",
+    "build": "rollup -c --bundleConfigAsCjs",
+    "build:watch": "npm run build -- --watch",
+    "lint": "eslint .",
+    "lint:theme": "bpmn-io-theme-validate src/assets/properties-panel.css",
+    "start": "cross-env SINGLE_START=example npm run dev",
+    "start:styles": "cross-env SINGLE_START=styles npm run dev",
+    "dev": "npm test -- --auto-watch --no-single-run",
+    "test": "karma start karma.config.js",
+    "test:distro": "karma start test/distro/karma.config.js",
+    "prepare": "run-s build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bpmn-io/properties-panel.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "*"
+  },
+  "author": "Niklas Kiefer <niklas.kiefer@camunda.com> (https://github.com/pinussilvestrus)",
+  "contributors": [
+    {
+      "name": "bpmn.io contributors",
+      "url": "https://github.com/bpmn-io"
+    }
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@bpmn-io/feel-editor": "^2.8.1",
+    "@bpmn-io/feelers-editor": "^1.1.1",
+    "@codemirror/autocomplete": "^6.18.6",
+    "@codemirror/commands": "^6.10.3",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/lint": "^6.9.5",
+    "@codemirror/state": "^6.6.0",
+    "@codemirror/view": "^6.28.1",
+    "classnames": "^2.5.1",
+    "focus-trap": "^8.0.0",
+    "min-dash": "^5.1.0",
+    "min-dom": "^5.3.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-transform-react-jsx": "^7.29.7",
+    "@bpmn-io/theme": "^0.3.0",
+    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@testing-library/preact": "^3.2.4",
+    "axe-core": "^4.12.1",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-istanbul": "^8.0.0",
+    "babel-plugin-module-resolver": "^5.0.3",
+    "chai": "^6.2.2",
+    "cross-env": "^10.1.0",
+    "del-cli": "^8.0.0",
+    "diagram-js": "^15.25.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-bpmn-io": "^2.3.1",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^6.1.1",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher-2": "^3.3.0",
+    "karma-coverage": "^2.2.1",
+    "karma-debug-launcher": "^0.0.5",
+    "karma-env-preprocessor": "^0.1.1",
+    "karma-mocha": "^2.0.1",
+    "karma-tldr-reporter": "^1.0.0",
+    "karma-webpack": "^5.0.1",
+    "mocha": "^12.0.0",
+    "mocha-test-container-support": "^0.2.0",
+    "npm-run-all2": "^9.0.3",
+    "preact": "^10.19.3",
+    "raw-loader": "^4.0.2",
+    "replace-in-file": "^9.0.0",
+    "rollup": "^4.62.4",
+    "rollup-plugin-copy": "^3.5.0",
+    "sinon": "^22.1.0",
+    "sinon-chai": "^4.0.1",
+    "webpack": "^5.109.2"
+  }
+}

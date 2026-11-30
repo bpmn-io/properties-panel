@@ -1,0 +1,14 @@
+{
+  "plugins": [
+    [ "@babel/plugin-transform-react-jsx", {
+      "importSource": "preact",
+      "runtime": "automatic"
+    } ],
+    [ "module-resolver", {
+      "alias": {
+        "preact": "./preact",
+        "react": "./preact/compat"
+      }
+    } ]
+  ]
+}

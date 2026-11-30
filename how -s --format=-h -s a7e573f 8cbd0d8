@@ -1,0 +1,19 @@
+* [33md385390[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat(collapsible-entries): edit CHANGELOG
+*   [33m8cbd0d8[m Merge remote-tracking branch 'origin/main'
+[32m|[m[33m\[m  
+[32m|[m * [33mae3c8b6[m feat(collapsible-entries): edit CHANGELOG
+* [33m|[m [33m1ee3910[m feat(collapsible-entries): edit CHANGELOG
+[33m|[m[33m/[m  
+*   [33ma7e573f[m Merge remote-tracking branch 'origin/main'
+[34m|[m[35m\[m  
+[34m|[m * [33mc2f2f98[m Add an option to persist CollapsibleEntries open state in the layout state.
+* [35m|[m [33m4197f51[m feat(collapsible-entries): persist open state in layout state
+[35m|[m[35m/[m  
+* [33m23e47f4[m 3.60.2
+* [33m5e8174a[m chore: update changelog
+* [33mcbf1c9b[m fix: do not crash if `IntersectionObserver` is not defined
+* [33m2e5bd5a[m 3.60.1
+* [33me66e97e[m chore(CHANGELOG): update to v3.60.1
+* [33meace700[m fix: preserve popup FEEL mode when committing drafts
+* [33m88f1936[m 3.60.0
+* [33mee1d110[m chore(CHANGELOG): update to v3.60.0

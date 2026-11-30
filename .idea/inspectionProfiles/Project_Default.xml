@@ -1,0 +1,104 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <option name="scopesOrder">
+      <list>
+        <option value="All Changed Files" />
+        <option value="Open Files" />
+        <option value="Production" />
+        <option value="Project Files" />
+        <option value="Scratches and Consoles" />
+        <option value="Tests" />
+      </list>
+    </option>
+    <inspection_tool class="AutoCloseableResource" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoreFromMethodCall" value="true" />
+    </inspection_tool>
+    <inspection_tool class="BooleanMethodIsAlwaysInverted" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="CheckTagEmptyBody" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="CodeBlock2Expr" enabled="true" level="INFORMATION" enabled_by_default="true" />
+    <inspection_tool class="CssUnresolvedCustomProperty" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="CssUnusedSymbol" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="DuplicatedCode" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <Languages>
+        <language minSize="233" name="Java" />
+      </Languages>
+    </inspection_tool>
+    <inspection_tool class="ELValidationInspection" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="EmptyMethod" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="EXCLUDE_ANNOS">
+        <value>
+          <list size="1">
+            <item index="0" class="java.lang.String" itemvalue="org.aspectj.lang.annotation.Pointcut" />
+          </list>
+        </value>
+      </option>
+      <option name="commentsAreContent" value="false" />
+    </inspection_tool>
+    <inspection_tool class="Eslint" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="HtmlRequiredLangAttribute" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="JSUnusedGlobalSymbols" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="myReportUnusedDefinitions" value="true" />
+      <option name="myReportUnusedProperties" value="true" />
+    </inspection_tool>
+    <inspection_tool class="JSVoidFunctionReturnValueUsed" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="MavenRedundantGroupId" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="ReturnNull" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="m_reportObjectMethods" value="true" />
+      <option name="m_reportArrayMethods" value="true" />
+      <option name="m_reportCollectionMethods" value="true" />
+      <option name="m_ignorePrivateMethods" value="false" />
+    </inspection_tool>
+    <inspection_tool class="SSBasedInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <searchConfiguration name=".only on tests" uuid="6f5a83e3-efa0-305b-a59c-024c23bc41ec" problemDescriptor="Forgot to remove .only? :)" text="context.only" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name=".only on tests" uuid="6f5a83e3-efa0-305b-a59c-024c23bc41ec" text="it.only" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name=".only on tests" uuid="6f5a83e3-efa0-305b-a59c-024c23bc41ec" text="describe.only" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="console.log" uuid="3a536cb8-162f-390c-9624-e61d19a19852" problemDescriptor="Forgot to remove console.log? :)" text="console.log" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="Context uppercase" uuid="42e8e99f-957d-3424-a121-9f05864e2dd1" problemDescriptor="Only uppercase letters or numbers are allowed" text="it(&quot;$text$&quot;, $function$)" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+        <constraint name="text" regexp="(^[A-Z0-9].*)" target="true" negateName="true" within="" contains="" />
+        <constraint name="function" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="Propagation is not allowed" uuid="f6e343bd-d174-3705-9fd3-9e774693bfa3" problemDescriptor="Propagation not allowed! Replace with a valid value (see coding guidelines)" text="@Transactional(propagation = org.springframework.transaction.annotation.Propagation.$propagation$)" recursive="true" caseInsensitive="true" type="JAVA" pattern_context="default">
+        <constraint name="__context__" within="" contains="" />
+        <constraint name="propagation" regexp="(\bSUPPORTS\b|\bMANDATORY\b|\bNEVER\b|\bNOT_SUPPORTED\b)" negateName="true" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="Propagation is not allowed" uuid="f6e343bd-d174-3705-9fd3-9e774693bfa3" text="@org.springframework.transaction.annotation.Transactional()" recursive="true" caseInsensitive="true" type="JAVA" pattern_context="default">
+        <constraint name="__context__" script="&quot;__context__.getAttributes().stream().filter({p -&gt; p.getAttributeName().equals(&quot;propagation&quot;)}).findAny().isEmpty()&quot;" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="Skipped test" problemDescriptor="Fix me please or at least create a ticket for me :)" text="it.skip" recursive="true" caseInsensitive="true" type="JavaScript">
+        <constraint name="__context__" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="TODO" problemDescriptor="No valid ticket number provided. (e.g. TODO CB-123 ...) " text="/* $todo$ $ticket$*/" recursive="true" caseInsensitive="false" type="JAVA" pattern_context="default">
+        <constraint name="__context__" within="" contains="" />
+        <constraint name="ticket" regexp="(\bCB-\d+\b).*" negateName="true" within="" contains="" />
+        <constraint name="todo" regexp="TODO" within="" contains="" />
+      </searchConfiguration>
+      <searchConfiguration name="TODO" text="/* $todo$ */" recursive="true" caseInsensitive="false" type="JAVA" pattern_context="default">
+        <constraint name="__context__" within="" contains="" />
+        <constraint name="todo" regexp="TODO" within="" contains="" />
+      </searchConfiguration>
+    </inspection_tool>
+    <inspection_tool class="SameParameterValue" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="SameReturnValue" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="SpringBootApplicationProperties" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="SpringElInspection" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="SqlNoDataSourceInspection" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="SystemOutErr" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="TsLint" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="UnusedAssignment" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="REPORT_PREFIX_EXPRESSIONS" value="false" />
+      <option name="REPORT_POSTFIX_EXPRESSIONS" value="true" />
+      <option name="REPORT_REDUNDANT_INITIALIZER" value="false" />
+    </inspection_tool>
+    <inspection_tool class="UnusedReturnValue" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+  </profile>
+</component>

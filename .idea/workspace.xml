@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BitbucketMajeraCodeReviewSettings">
+    <option name="popularEmojiShortcuts">
+      <list />
+    </option>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f47d0d68-ea30-45ea-8d8a-1bf1a65f4635" name="Changes" comment="feat(collapsible-entries): persist open state in layout state&#10;&#10;Closes #573">
+      <change afterPath="$PROJECT_DIR$/.babelrc.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/workflows/CI.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/workflows/CODE_SCANNING.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/LICENSE" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/properties-panel.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/codecov.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/karma.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/renovate.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/rollup.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PropertiesPanel.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/properties-panel.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/DropdownButton.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/Group.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/Header.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/HeaderButton.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/ListGroup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/ListItem.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/OpenPopupButton.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/Placeholder.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Checkbox.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/CheckboxGroup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Collapsible.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Description.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Diagnostic.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/FEEL/Feel.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/FEEL/FeelEditor.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/FEEL/FeelIcon.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/FEEL/FeelIndicator.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/FEEL/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/JsonEditor.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/List.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/NumberField.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Select.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Simple.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/TextArea.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/TextField.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/ToggleSwitch.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/Tooltip.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/templating/Templating.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/templating/TemplatingEditor.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/entries/templating/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Arrow.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Close.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Create.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Delete.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Drag.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/ExternalLink.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Feel.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Info.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/Launch.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/OpenPopup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/icons/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/util/diagnostics.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/util/dragger.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/util/keyboardUtils.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/util/translateFallback.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/DescriptionContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/DiagnosticsContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/ErrorsContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/EventContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/FeelLanguageContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/LayoutContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/PropertiesPanelContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/TooltipContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/context/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/debounce-input/debounceInput.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/debounce-input/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/Popup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/PopupRenderer.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/components/FeelPopup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/components/Popup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/components/TextPopup.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/components/helpers.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/components/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/popup/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useDebounce.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useDescriptionContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useDiagnostics.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useElementVisible.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useError.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useEvent.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useKeyFactory.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useLayoutState.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/usePrevious.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useShowEntryEvent.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useStaticCallback.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useStickyIntersectionObserver.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/hooks/useTooltipContext.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/TestHelper.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/coverageBundle.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/distro/distro.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/distro/karma.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/globals.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/helper/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/Example.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/PropertiesPanel.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Checkbox.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/CheckboxGroup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Collapsible.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Diagnostic.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/DropdownButton.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Feel.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/FeelEditor.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Group.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Header.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/HeaderButton.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/JsonEditor.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/List.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/ListGroup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/ListItem.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/NumberField.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Placeholder.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Select.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Simple.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Templating.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/TemplatingEditor.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/TextArea.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/TextField.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/ToggleSwitch.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/Tooltip.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/components/util/diagnostics.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/FeelPopupUndo.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/Popup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/PopupRenderer.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/components/FeelPopup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/components/Popup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/features/popup/components/TextPopup.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useDescriptionContext.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useDiagnostics.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useElementVisible.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useError.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useEvent.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useKeyFactory.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useLayoutState.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useShowEntryEvent.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useStaticCallback.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useStickyIntersectionObserver.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/hooks/useTooltipContext.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/mocks/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/spec/styling.spec.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/test.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/testBundle.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/krystian.skoczen/code/propPanel" value="3MpPtNIxxo56LROz3OsGBrsg6HY" />
+    </persistenceIdMap>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.279465352896606" />
+      <entry key="MS500" value="5.722243432031452" />
+      <entry key="S2" value="11.499660567213557" />
+      <entry key="S5" value="16.053829779004293" />
+      <entry key="S10" value="18.586065732384167" />
+      <entry key="S30" value="21.52898819736288" />
+      <entry key="S60" value="28.810612742129656" />
+      <entry key="M2" value="46.779915525335106" />
+      <entry key="M5" value="76.25755072863295" />
+      <entry key="M10" value="93.14568224736675" />
+      <entry key="M15" value="99.99534038714235" />
+      <entry key="M30" value="107.58235756169869" />
+      <entry key="H1" value="111.68100109152827" />
+      <entry key="H2" value="113.81211283119059" />
+      <entry key="H4" value="114.8988507874418" />
+      <entry key="D1" value="115.81546496586272" />
+      <entry key="W1" value="115.973612990082" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.0158077353085037E-148" />
+      <entry key="S2" value="1.1915500160625704E-37" />
+      <entry key="S5" value="1.6999843008507812E-15" />
+      <entry key="S10" value="4.123086902421231E-8" />
+      <entry key="S30" value="0.003469334127467093" />
+      <entry key="S60" value="0.06260492776106977" />
+      <entry key="M2" value="0.3043129247070979" />
+      <entry key="M5" value="0.8958884631455857" />
+      <entry key="M10" value="1.3264119504130798" />
+      <entry key="M15" value="1.5178710277019105" />
+      <entry key="M30" value="1.7405381433717793" />
+      <entry key="H1" value="1.8652813371137333" />
+      <entry key="H2" value="1.9313414050431896" />
+      <entry key="H4" value="1.9653390929065748" />
+      <entry key="D1" value="1.9941765364777029" />
+      <entry key="W1" value="1.9991669265357492" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.1992275049958274" />
+      <entry key="MS500" value="5.683012042512583" />
+      <entry key="S2" value="11.471202272585895" />
+      <entry key="S5" value="16.0336921306909" />
+      <entry key="S10" value="18.573438592487886" />
+      <entry key="S30" value="21.524902585382804" />
+      <entry key="S60" value="28.86081367181109" />
+      <entry key="M2" value="47.067811654410484" />
+      <entry key="M5" value="77.13978507204844" />
+      <entry key="M10" value="94.46306319923438" />
+      <entry key="M15" value="101.50656989103594" />
+      <entry key="M30" value="109.31922285777509" />
+      <entry key="H1" value="113.54434913285151" />
+      <entry key="H2" value="115.74246216187512" />
+      <entry key="H4" value="116.8636873285985" />
+      <entry key="D1" value="117.80955682517289" />
+      <entry key="W1" value="117.9727677972033" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MpPb7tEUdcaI9GGfTpnKI3P9v9" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SONARLINT_PRECOMMIT_ANALYSIS": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "clean-main",
+    "git.auto.fetch.suggestion.counter": "1",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/krystian.skoczen/code/propPanel",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.anniversary.java30.splash"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.200" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f47d0d68-ea30-45ea-8d8a-1bf1a65f4635" name="Changes" comment="" />
+      <created>1796044604857</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796044604857</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Add an option to persist CollapsibleEntries open state in the layout state." />
+    <MESSAGE value="feat(collapsible-entries): edit CHANGELOG" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/main'" />
+    <MESSAGE value="feat(collapsible-entries): edit CHANGELOG&#10;&#10;Closes #573" />
+    <MESSAGE value="feat(collapsible-entries): persist open state in layout state&#10;&#10;Closes #573" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(collapsible-entries): persist open state in layout state&#10;&#10;Closes #573" />
+  </component>
+</project>
