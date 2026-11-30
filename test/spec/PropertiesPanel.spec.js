@@ -297,6 +297,106 @@ describe('<PropertiesPanel>', function() {
 
 
   describe('layout context', function() {
+    describe('list items', function() {
+      let groups, layoutChanged, options;
+
+      beforeEach(function() {
+        groups = [
+          {
+            id: 'list',
+            label: 'List',
+            component: ListGroup,
+            shouldOpen: true,
+            items: [
+              {
+                id: 'item-1',
+                label: 'Item 1',
+                persistOpen: true,
+                entries: [ { id: 'entry-1', component: TestEntry } ]
+              }
+            ]
+          }
+        ];
+        layoutChanged = sinonSpy();
+        options = {
+          container,
+          element: noopElement,
+          groups,
+          layoutChanged
+        };
+      });
+
+      function isItemOpen(id = 'item-1') {
+        return domQuery(`[data-entry-id="${id}"]`, container).classList.contains('open');
+      }
+
+      function toggleItem() {
+        return act(() => {
+          domQuery('.bio-properties-panel-collapsible-entry-header', container).click();
+        });
+      }
+
+      it('should use local expansion by default', function() {
+        delete groups[0].items[0].persistOpen;
+
+        createPropertiesPanel({
+          ...options,
+          layoutConfig: { entries: { 'item-1': { open: true } } }
+        });
+
+        expect(isItemOpen()).to.be.false;
+        toggleItem();
+
+        expect(isItemOpen()).to.be.true;
+        expect(layoutChanged).to.have.been.calledOnce;
+      });
+
+      it('should restore saved expansion', function() {
+        createPropertiesPanel({
+          ...options,
+          layoutConfig: { entries: { 'item-1': { open: true } } }
+        });
+
+        expect(isItemOpen()).to.be.true;
+      });
+
+      it('should persist opening and closing', async function() {
+        createPropertiesPanel(options);
+
+        await toggleItem();
+
+        expect(isItemOpen()).to.be.true;
+
+        expect(layoutChanged.lastCall.args[0]).to.eql({
+          entries: { 'item-1': { open: true } }
+        });
+
+        await toggleItem();
+
+        expect(isItemOpen()).to.be.false;
+        expect(layoutChanged.lastCall.args[0]).to.eql({
+          entries: { 'item-1': { open: false } }
+        });
+      });
+
+      it('should react to external layout changes', function() {
+        const { rerender } = createPropertiesPanel(options);
+
+        createPropertiesPanel({
+          ...options,
+          layoutConfig: { entries: { 'item-1': { open: true } } }
+        }, rerender);
+
+        expect(isItemOpen()).to.be.true;
+
+        createPropertiesPanel({
+          ...options,
+          layoutConfig: { entries: { 'item-1': { open: false } } }
+        }, rerender);
+
+        expect(isItemOpen()).to.be.false;
+      });
+    });
 
     it('should notify on initial layout loaded', function() {
 

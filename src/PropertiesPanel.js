@@ -55,6 +55,7 @@ const DEFAULT_TOOLTIP = {};
  *    entries: Array<EntryDefinition>,
  *    id: String,
  *    label: String|import('preact').ComponentChildren,
+ *    persistOpen?: Boolean,
  *    remove: (event: MouseEvent) => void
  * } } ListItemDefinition
  *

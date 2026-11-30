@@ -15,6 +15,8 @@ import {
 
 import { PropertiesPanelContext } from '../../context';
 
+import { useLayoutState } from '../../hooks';
+
 import translateFallback from '../util/translateFallback';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
@@ -27,11 +29,20 @@ export default function CollapsibleEntry(props) {
     id,
     label,
     open: shouldOpen,
+    persistOpen = false,
     remove,
     translate = translateFallback
   } = props;
 
-  const [ open, setOpen ] = useState(shouldOpen);
+  const [ localOpen, setLocalOpen ] = useState(shouldOpen);
+  const [ persistedOpen, setPersistedOpen ] = useLayoutState(
+    [ 'entries', id, 'open' ],
+    shouldOpen
+  );
+
+  const [ open, setOpen ] = persistOpen
+    ? [ persistedOpen, setPersistedOpen ]
+    : [ localOpen, setLocalOpen ];
 
   const toggleOpen = () => setOpen(!open);
 
