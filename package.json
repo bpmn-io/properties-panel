@@ -44,7 +44,7 @@
   "dependencies": {
     "@bpmn-io/feel-editor": "^2.8.1",
     "@bpmn-io/feelers-editor": "^1.2.0",
-    "@codemirror/autocomplete": "^6.18.6",
+    "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.10.3",
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/language": "^6.11.0",

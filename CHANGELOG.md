@@ -6,6 +6,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `DEPS`: update to `@codemirror/autocomplete@6.20.4`
 * `DEPS`: update to `@bpmn-io/feelers-editor@1.2.0`
 
 ## 3.60.3
