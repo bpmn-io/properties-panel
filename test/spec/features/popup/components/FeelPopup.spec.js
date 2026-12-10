@@ -12,6 +12,7 @@ insertCoreStyles();
 
 
 describe('<FeelPopup>', function() {
+
   let container;
   let sourceElement;
 
@@ -238,6 +239,7 @@ describe('<FeelPopup>', function() {
     });
   });
 
+
   it('should keep focus in editor when Tab navigates snippet placeholders', async function() {
 
     // given
@@ -316,5 +318,7 @@ describe('<FeelPopup>', function() {
       const popup = rendered.querySelector('.bio-properties-panel-feel-popup');
       await expectNoViolations(popup);
     });
+
   });
+
 });

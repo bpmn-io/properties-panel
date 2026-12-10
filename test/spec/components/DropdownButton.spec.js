@@ -102,6 +102,7 @@ describe('<DropdownButton>', function() {
       // then
       expect(separatorNode).to.exist;
     });
+
   });
 
 
@@ -195,6 +196,7 @@ describe('<DropdownButton>', function() {
       // then
       expect(dropdownButtonNode.className).to.contain('open');
     });
+
   });
 
 
@@ -221,6 +223,7 @@ describe('<DropdownButton>', function() {
       // then
       expect(spy).to.have.been.calledOnce;
     });
+
   });
 
 
@@ -250,4 +253,5 @@ describe('<DropdownButton>', function() {
     });
 
   });
+
 });

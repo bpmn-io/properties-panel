@@ -284,6 +284,7 @@ describe('Popup', function() {
 
 
     expectDraggingEvent('feelPopup.dragend');
+
   });
 
 
@@ -590,6 +591,7 @@ describe('Popup', function() {
       }));
 
     });
+
   });
 
 
@@ -779,6 +781,7 @@ describe('Popup', function() {
     }));
 
   });
+
 });
 
 const DEFAULT_OPEN_POPUP_EVENT = {

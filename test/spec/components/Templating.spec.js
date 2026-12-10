@@ -54,6 +54,7 @@ describe('<Templating>', function() {
     clock.restore();
   });
 
+
   describe('Templating Editor', function() {
 
     it('should render', function() {

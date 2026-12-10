@@ -556,7 +556,6 @@ describe('<Popup>', function() {
         expect(dragEnterSpy).to.not.have.been.called;
       });
 
-
     });
 
   });

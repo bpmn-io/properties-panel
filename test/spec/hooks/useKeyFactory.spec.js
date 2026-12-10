@@ -49,4 +49,5 @@ describe('hooks/useKeyFactory', function() {
     // then
     expect(firstKey).to.eql(secondKey);
   });
+
 });

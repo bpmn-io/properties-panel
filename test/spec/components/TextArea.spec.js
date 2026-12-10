@@ -450,6 +450,7 @@ describe('<TextArea>', function() {
       expect(validateSpies[0]).not.to.have.been.called;
       expect(validateSpies[1]).to.have.been.calledWith('foo');
     });
+
   });
 
 

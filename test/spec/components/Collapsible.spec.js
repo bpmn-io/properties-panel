@@ -294,8 +294,8 @@ describe('<Collapsible>', function() {
       // then
       expect(toggleButton.title).to.eql('Translated: Toggle list item');
     });
-  });
 
+  });
 
 });
 

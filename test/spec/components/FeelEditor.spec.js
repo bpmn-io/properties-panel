@@ -37,6 +37,7 @@ describe('<FeelEditor>', function() {
     setEnginesSpy?.restore();
   });
 
+
   it('should supply variables to editor', async function() {
 
     // increased timeout for slow Windows CI

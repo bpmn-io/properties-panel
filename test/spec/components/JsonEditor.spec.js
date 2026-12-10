@@ -473,6 +473,7 @@ describe('<JsonEditor>', function() {
     });
 
   });
+
 });
 
 

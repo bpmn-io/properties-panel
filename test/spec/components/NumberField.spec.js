@@ -215,6 +215,7 @@ describe('<NumberField>', function() {
 
   });
 
+
   describe('errors', function() {
 
     it('should get error', function() {
@@ -491,6 +492,7 @@ describe('<NumberField>', function() {
       // then
       await findByText(result.container, 'tooltip-test');
     });
+
   });
 
 

@@ -612,6 +612,7 @@ describe('<Select>', function() {
       expect(groups).to.exist;
       expect(groups.label).to.equal('first group');
     });
+
   });
 
 
