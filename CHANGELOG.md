@@ -6,6 +6,8 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+## 3.61.0
+
 * `DEPS`: update to `focus-trap@8.2.6`
 * `DEPS`: update to `@codemirror/view@6.44.2`
 * `DEPS`: update to `@codemirror/lint@6.9.8`
