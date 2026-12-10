@@ -6,6 +6,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `DEPS`: update to `@codemirror/view@6.44.2`
 * `DEPS`: update to `@codemirror/lint@6.9.8`
 * `DEPS`: update to `@codemirror/language@6.13.1`
 * `DEPS`: update to `@codemirror/commands@6.11.2`
