@@ -58,7 +58,7 @@ module.exports = function(karma) {
           },
           {
             test: /\.(css)$/,
-            use: 'raw-loader'
+            type: 'asset/source'
           },
           {
             test: /\.m?js$/,
