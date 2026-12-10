@@ -50,7 +50,7 @@
     "@codemirror/language": "^6.13.1",
     "@codemirror/lint": "^6.9.8",
     "@codemirror/state": "^6.6.0",
-    "@codemirror/view": "^6.28.1",
+    "@codemirror/view": "^6.44.2",
     "classnames": "^2.5.1",
     "focus-trap": "^8.0.0",
     "min-dash": "^5.1.0",
