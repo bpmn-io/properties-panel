@@ -111,6 +111,7 @@ describe('Example', function() {
     // then — keep open for interactive use with SINGLE_START
     await new Promise(() => {});
   });
+
 });
 
 

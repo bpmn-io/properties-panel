@@ -83,4 +83,5 @@ describe('hooks/useStaticCallback', function() {
     expect(stableCallback()).to.equal('second');
     expect(results[0]).to.equal('first');
   });
+
 });

@@ -62,8 +62,8 @@ describe('<PropertiesPanel>', function() {
     parent.appendChild(container);
   });
 
-
   afterEach(cleanup);
+
 
   it('should render (no element)', function() {
 
@@ -664,7 +664,6 @@ describe('<PropertiesPanel>', function() {
     });
 
 
-
     describe('action', function() {
 
       const textGroups = [
@@ -727,6 +726,7 @@ describe('<PropertiesPanel>', function() {
       });
 
     });
+
   });
 
 
@@ -753,6 +753,7 @@ describe('<PropertiesPanel>', function() {
       expect(tooltipLoadedSpy).to.have.been.calledOnce;
       expect(tooltipLoadedSpy).to.have.been.calledWith(tooltipConfig);
     });
+
 
     it('should use default config, given no config provided', async function() {
 

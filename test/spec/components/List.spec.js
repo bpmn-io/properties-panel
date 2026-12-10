@@ -350,6 +350,7 @@ describe('<List>', function() {
       expect(document.activeElement).to.eql(input);
     });
 
+
     it('should focus new input once input was added given dynamic selector', async function() {
 
       // given
@@ -400,6 +401,7 @@ describe('<List>', function() {
 
   });
 
+
   describe('onRemove', function() {
 
     it('should remove items', async function() {
@@ -441,6 +443,7 @@ describe('<List>', function() {
         'item-3'
       ]);
     });
+
   });
 
 

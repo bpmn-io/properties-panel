@@ -54,11 +54,13 @@ insertCoreStyles();
 const noop = () => {};
 
 describe('<FeelEntry>', function() {
+
   let container;
 
   beforeEach(function() {
     container = TestContainer.get(this);
   });
+
 
   describe('FEEL disabled (TextInput)', function() {
 
@@ -390,6 +392,7 @@ describe('<FeelEntry>', function() {
         expect(validateSpies[0]).not.to.have.been.called;
         expect(validateSpies[1]).to.have.been.calledWith('foo');
       });
+
     });
 
 
@@ -499,6 +502,7 @@ describe('<FeelEntry>', function() {
       });
 
     });
+
 
     describe('validation', function() {
 
@@ -1244,6 +1248,7 @@ describe('<FeelEntry>', function() {
         expect(getEditor(result.container)).not.to.exist;
         expect(domQuery('input[type="number"]', result.container)).to.exist;
       });
+
     });
 
 
@@ -1405,6 +1410,7 @@ describe('<FeelEntry>', function() {
 
     });
 
+
     describe('validation', function() {
 
       it('should set valid', function() {
@@ -1500,6 +1506,7 @@ describe('<FeelEntry>', function() {
         // then
         expect(setValueSpy).to.have.been.calledWith(3, 'error');
       });
+
     });
 
 
@@ -2344,7 +2351,6 @@ describe('<FeelEntry>', function() {
 
       });
 
-
     });
 
   });
@@ -2547,6 +2553,7 @@ describe('<FeelEntry>', function() {
       expect(updateSpy).to.have.always.been.calledWith(true);
     });
 
+
     describe('#isEdited', function() {
 
       it('should NOT be edited', function() {
@@ -2701,6 +2708,7 @@ describe('<FeelEntry>', function() {
         expect(updateSpy).to.have.been.calledWith('=foo');
       });
     });
+
 
     it('should commit FEEL editor value on blur (debounce)', async function() {
 
@@ -3176,6 +3184,7 @@ describe('<FeelEntry>', function() {
       });
 
     });
+
 
     describe('feel language contexte', function() {
 
@@ -3674,6 +3683,7 @@ describe('<FeelEntry>', function() {
       // then
       expect(document.activeElement).to.equal(input);
     });
+
   });
 
 });

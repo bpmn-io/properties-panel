@@ -379,6 +379,7 @@ describe('<ListGroup>', function() {
         ]);
       });
 
+
       it('should NOT add new items on top - element changed', function() {
 
         // given
@@ -428,6 +429,7 @@ describe('<ListGroup>', function() {
           'item-4'
         ]);
       });
+
 
       it('should NOT sort when open on adding items', async function() {
 
@@ -1058,6 +1060,7 @@ describe('<ListGroup>', function() {
 
   });
 
+
   describe('translation', function() {
 
     const translations = {
@@ -1133,6 +1136,7 @@ describe('<ListGroup>', function() {
       // then
       expect(listBadge.title).to.eql('Translated: List contains 2 items');
     });
+
   });
 
 });

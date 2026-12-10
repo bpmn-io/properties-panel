@@ -144,6 +144,7 @@ describe('<Header>', function() {
     expect(iconNode).to.exist;
   });
 
+
   it('should NOT render documentation ref', function() {
 
     // given

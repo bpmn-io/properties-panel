@@ -234,6 +234,7 @@ describe('FEEL popup undo/redo', function() {
         expect(mainEditorText(), 'properties panel').to.eql('foo');
       });
 
+
       it('should commit once on close', async function() {
 
         // given

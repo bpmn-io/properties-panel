@@ -204,6 +204,7 @@ describe('<Tooltip>', function() {
       expect(arrowRect.top).to.be.at.least(tooltipRect.top);
       expect(arrowRect.bottom).to.be.at.most(tooltipRect.bottom);
     });
+
   });
 
 

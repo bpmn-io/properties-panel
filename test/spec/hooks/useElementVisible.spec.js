@@ -103,4 +103,5 @@ describe('hooks/useElementVisible', function() {
       expect(result.current).to.be.false;
     });
   });
+
 });

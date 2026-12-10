@@ -31,6 +31,7 @@ describe('<TemplatingEditor>', function() {
     container = TestContainer.get(this);
   });
 
+
   it('should focus on container click', async function() {
 
     // given
@@ -160,6 +161,7 @@ describe('<TemplatingEditor>', function() {
     // then
     expect(spy).to.have.been.calledWith('feelers');
   });
+
 });
 
 
