@@ -6,6 +6,8 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `DEPS`: update to `@bpmn-io/feelers-editor@1.2.0`
+
 ## 3.60.3
 
 * `FIX`: keep group header buttons on a single line, truncating their label if space is short ([#575](https://github.com/bpmn-io/properties-panel/pull/575))
