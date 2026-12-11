@@ -13,7 +13,8 @@ import classnames from 'classnames';
 
 import {
   useDebounce,
-  useDiagnostics,
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
   useShowEntryEvent,
   useStaticCallback
 } from '../../hooks';
@@ -24,7 +25,6 @@ import { OpenPopupButton } from '../OpenPopupButton';
 import { EventContext } from '../../context';
 import { isCmdWithChar } from '../util/keyboardUtils';
 import translateFallback from '../util/translateFallback';
-import { getDiagnosticClass, getMostSevere } from '../util/diagnostics';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -263,7 +263,6 @@ export default function TextAreaEntry(props) {
     translate
   } = props;
 
-  const diagnostics = useDiagnostics(id);
   const [ localDiagnostic, setLocalDiagnostic ] = useState(null);
 
   let value = getValue(element);
@@ -293,13 +292,14 @@ export default function TextAreaEntry(props) {
 
 
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, localDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ localDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classnames(
         'bio-properties-panel-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <TextArea

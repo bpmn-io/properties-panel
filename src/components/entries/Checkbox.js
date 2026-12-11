@@ -1,6 +1,8 @@
-import { useShowEntryEvent } from '../../hooks';
-
-import { useDisplayedDiagnostic } from '../../hooks/useDiagnostics';
+import {
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
+  useShowEntryEvent
+} from '../../hooks';
 
 import {
   useEffect,
@@ -12,8 +14,6 @@ import classnames from 'classnames';
 import Description from './Description';
 import DiagnosticMessage from './Diagnostic';
 import Tooltip from './Tooltip';
-
-import { getDiagnosticClass } from '../util/diagnostics';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -103,13 +103,14 @@ export default function CheckboxEntry(props) {
   const value = getValue(element);
 
   const diagnostic = useDisplayedDiagnostic(id);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classnames(
         'bio-properties-panel-entry',
         'bio-properties-panel-checkbox-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <Checkbox

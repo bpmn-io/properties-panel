@@ -1,6 +1,11 @@
 export { useDescriptionContext } from './useDescriptionContext';
 export { useDebounce } from './useDebounce';
-export { useDiagnostics, useAllDiagnostics } from './useDiagnostics';
+export {
+  useDiagnostics,
+  useAllDiagnostics,
+  useDisplayedDiagnostic,
+  useDiagnosticClass
+} from './useDiagnostics';
 
 /**
  * @deprecated use `useDiagnostics` and `useAllDiagnostics` instead

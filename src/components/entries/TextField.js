@@ -14,12 +14,12 @@ import { isFunction } from 'min-dash';
 
 import {
   useDebounce,
-  useDiagnostics,
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
   useShowEntryEvent,
   useStaticCallback
 } from '../../hooks';
 import { isCmdWithChar } from '../util/keyboardUtils';
-import { getDiagnosticClass, getMostSevere } from '../util/diagnostics';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -176,7 +176,6 @@ export default function TextfieldEntry(props) {
     tooltip
   } = props;
 
-  const diagnostics = useDiagnostics(id);
   const [ localDiagnostic, setLocalDiagnostic ] = useState(null);
 
   let value = getValue(element);
@@ -205,13 +204,14 @@ export default function TextfieldEntry(props) {
   });
 
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, localDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ localDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classnames(
         'bio-properties-panel-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <Textfield
