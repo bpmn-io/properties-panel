@@ -18,7 +18,8 @@ import { isFunction, isString } from 'min-dash';
 
 import {
   useDebounce,
-  useDiagnostics,
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
   useShowEntryEvent,
   useStaticCallback
 } from '../../../hooks';
@@ -36,8 +37,6 @@ import { ToggleSwitch } from '../ToggleSwitch';
 
 import { NumberField } from '../NumberField';
 import Tooltip from '../Tooltip';
-
-import { getDiagnosticClass, getMostSevere } from '../../util/diagnostics';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -724,17 +723,16 @@ export default function FeelEntry(props) {
     setLintDiagnostic(err);
   }, []);
 
-  const diagnostics = useDiagnostics(id);
-
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, lintDiagnostic, validationDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ lintDiagnostic, validationDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classnames(
         props.class,
         'bio-properties-panel-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <FeelTextfield

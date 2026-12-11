@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState, useMemo, useRef } from 'preact/hooks';
 import { useStaticCallback, useShowEntryEvent } from '../../../hooks';
 import { isFunction } from 'min-dash';
-import { useDiagnostics } from '../../../hooks';
+import { useDiagnosticClass, useDisplayedDiagnostic } from '../../../hooks';
 import classnames from 'classnames';
 import Description from '../Description';
 import DiagnosticMessage from '../Diagnostic';
 import TemplatingEditor from './TemplatingEditor';
-import { getDiagnosticClass, getMostSevere } from '../../util/diagnostics';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
@@ -73,16 +72,15 @@ export default function TemplatingEntry(props) {
     setLintDiagnostic(err);
   }, []);
 
-  const diagnostics = useDiagnostics(id);
-
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, lintDiagnostic, validationDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ lintDiagnostic, validationDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classnames(
         'bio-properties-panel-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <Templating

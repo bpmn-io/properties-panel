@@ -3,6 +3,7 @@ import { useContext, useMemo } from 'preact/hooks';
 import { DiagnosticsContext, ErrorsContext } from '../context';
 
 import {
+  getDiagnosticClass,
   getGroupDiagnostic,
   getListDiagnostic,
   getMostSevere,
@@ -37,15 +38,39 @@ export function useDiagnostics(id) {
 }
 
 /**
- * Accesses the single most severe, externally provided diagnostic of an
- * entry, for entries that do not also combine in a local one.
+ * Accesses the diagnostic to display for an entry: the most severe of its
+ * externally provided diagnostics and the given local ones, e.g. the result
+ * of the entry's own validation.
+ *
+ * Externally provided diagnostics win ties. Falsy local diagnostics are
+ * ignored, so callers may pass empty local slots as-is.
+ *
+ * @example
+ *
+ * ```javascript
+ * const diagnostic = useDisplayedDiagnostic(id, [ localDiagnostic ]);
+ * const diagnosticClass = useDiagnosticClass(diagnostic);
+ * ```
  *
  * @param {String} id
+ * @param {Array<String|import('../components/util/diagnostics').Diagnostic|null|undefined>} [localDiagnostics]
  *
  * @returns {import('../components/util/diagnostics').Diagnostic|null}
  */
-export function useDisplayedDiagnostic(id) {
-  return getMostSevere(useDiagnostics(id));
+export function useDisplayedDiagnostic(id, localDiagnostics = NO_DIAGNOSTICS) {
+  return getMostSevere([ ...useDiagnostics(id), ...localDiagnostics ]);
+}
+
+/**
+ * Accesses the entry state class for a diagnostic, marking the entry
+ * accordingly. Infos do not mark the entry.
+ *
+ * @param {import('../components/util/diagnostics').Diagnostic|null} [diagnostic]
+ *
+ * @returns {'has-error'|'has-warning'|undefined}
+ */
+export function useDiagnosticClass(diagnostic) {
+  return getDiagnosticClass(diagnostic);
 }
 
 /**

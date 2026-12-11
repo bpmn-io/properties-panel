@@ -15,14 +15,15 @@ import translateFallback from '../util/translateFallback';
 
 import {
   useDebounce,
-  useDiagnostics,
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
   useShowEntryEvent,
   useStaticCallback
 } from '../../hooks';
 
 import Tooltip from './Tooltip';
 
-import { getDiagnosticClass, getMostSevere } from '../util/diagnostics';
+import { getMostSevere } from '../util/diagnostics';
 
 import { EditorView, drawSelection, highlightSpecialChars, keymap, placeholder as cmPlaceholder } from '@codemirror/view';
 import { Annotation, EditorState } from '@codemirror/state';
@@ -195,8 +196,6 @@ export default function JsonEditorEntry(props) {
     translate = translateFallback
   } = props;
 
-  const diagnostics = useDiagnostics(id);
-
   let value = getValue(element);
   const [ localDiagnostic, setLocalDiagnostic ] = useState(
     () => computeDiagnostic(isFunction(validate) ? validate(value) : null, value, translate)
@@ -226,11 +225,12 @@ export default function JsonEditorEntry(props) {
   });
 
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, localDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ localDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
-      class={ classnames('bio-properties-panel-entry', getDiagnosticClass(diagnostic)) }
+      class={ classnames('bio-properties-panel-entry', diagnosticClass) }
       data-entry-id={ id }>
       <JsonEditor
         id={ id }

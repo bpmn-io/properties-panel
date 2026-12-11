@@ -2,10 +2,14 @@ import { expect } from 'chai';
 
 import { renderHook } from '@testing-library/preact';
 
-import { useAllDiagnostics, useDiagnostics } from 'src/hooks';
+import {
+  useAllDiagnostics,
+  useDiagnosticClass,
+  useDiagnostics,
+  useDisplayedDiagnostic
+} from 'src';
 
 import {
-  useDisplayedDiagnostic,
   useGroupDiagnostic,
   useListDiagnostic
 } from 'src/hooks/useDiagnostics';
@@ -147,6 +151,102 @@ describe('hooks/useDiagnostics', function() {
 
       // then
       expect(result.current).to.be.null;
+    });
+
+
+    it('should let local diagnostic outrank external one', function() {
+
+      // given
+      const diagnostics = {
+        foo: [ { severity: 'warning', message: 'external' } ]
+      };
+
+      const localDiagnostic = { severity: 'error', message: 'local' };
+
+      // when
+      const { result } = renderHook(() => useDisplayedDiagnostic('foo', [ localDiagnostic ]), {
+        wrapper: WithContexts({ diagnostics })
+      });
+
+      // then
+      expect(result.current).to.eql(localDiagnostic);
+    });
+
+
+    it('should prefer external diagnostic on tie', function() {
+
+      // given
+      const diagnostics = {
+        foo: [ { severity: 'error', message: 'external' } ]
+      };
+
+      // when
+      const { result } = renderHook(() => useDisplayedDiagnostic('foo', [
+        { severity: 'error', message: 'local' }
+      ]), {
+        wrapper: WithContexts({ diagnostics })
+      });
+
+      // then
+      expect(result.current).to.eql({ severity: 'error', message: 'external' });
+    });
+
+
+    it('should ignore falsy local diagnostics', function() {
+
+      // given
+      const diagnostics = {
+        foo: [ { severity: 'warning', message: 'external' } ]
+      };
+
+      // when
+      const { result } = renderHook(() => useDisplayedDiagnostic('foo', [ null, undefined, '' ]), {
+        wrapper: WithContexts({ diagnostics })
+      });
+
+      // then
+      expect(result.current).to.eql({ severity: 'warning', message: 'external' });
+    });
+
+
+    it('should get local diagnostic without external ones', function() {
+
+      // when
+      const { result } = renderHook(() => useDisplayedDiagnostic('foo', [ 'local' ]), {
+        wrapper: WithContexts({})
+      });
+
+      // then
+      expect(result.current).to.eql({ severity: 'error', message: 'local' });
+    });
+
+  });
+
+
+  describe('useDiagnosticClass', function() {
+
+    function getClass(diagnostic) {
+      return renderHook(() => useDiagnosticClass(diagnostic)).result.current;
+    }
+
+
+    it('should mark error', function() {
+      expect(getClass({ severity: 'error', message: 'foo' })).to.eql('has-error');
+    });
+
+
+    it('should mark warning', function() {
+      expect(getClass({ severity: 'warning', message: 'foo' })).to.eql('has-warning');
+    });
+
+
+    it('should not mark info', function() {
+      expect(getClass({ severity: 'info', message: 'foo' })).not.to.exist;
+    });
+
+
+    it('should not mark without diagnostic', function() {
+      expect(getClass(null)).not.to.exist;
     });
 
   });

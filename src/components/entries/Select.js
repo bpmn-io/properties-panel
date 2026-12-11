@@ -3,11 +3,10 @@ import classNames from 'classnames';
 import { isFunction } from 'min-dash';
 
 import {
-  useDiagnostics,
+  useDiagnosticClass,
+  useDisplayedDiagnostic,
   useShowEntryEvent
 } from '../../hooks';
-
-import { getDiagnosticClass, getMostSevere } from '../util/diagnostics';
 
 import {
   useEffect,
@@ -150,7 +149,6 @@ export default function SelectEntry(props) {
   } = props;
 
   const options = getOptions(element);
-  const diagnostics = useDiagnostics(id);
   const [ localDiagnostic, setLocalDiagnostic ] = useState(null);
 
   let value = getValue(element);
@@ -178,13 +176,14 @@ export default function SelectEntry(props) {
   };
 
   // most severe wins, externally provided diagnostics win ties
-  const diagnostic = getMostSevere([ ...diagnostics, localDiagnostic ]);
+  const diagnostic = useDisplayedDiagnostic(id, [ localDiagnostic ]);
+  const diagnosticClass = useDiagnosticClass(diagnostic);
 
   return (
     <div
       class={ classNames(
         'bio-properties-panel-entry',
-        getDiagnosticClass(diagnostic))
+        diagnosticClass)
       }
       data-entry-id={ id }>
       <Select
