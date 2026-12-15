@@ -6,6 +6,8 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: keep the checkmark of checked, disabled checkboxes visible ([#553](https://github.com/bpmn-io/properties-panel/issues/553))
+
 ## 3.62.0
 
 * `FEAT`: export `useDisplayedDiagnostic` hook, accepting local diagnostics ([#578](https://github.com/bpmn-io/properties-panel/pull/578))

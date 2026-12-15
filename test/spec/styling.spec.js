@@ -92,6 +92,12 @@ describe('styling (CSS)', function() {
               <span class="bio-properties-panel-label">Checkbox</span>
             </label>
           </div>
+          <div class="bio-properties-panel-entry bio-properties-panel-checkbox-entry">
+            <label class="bio-properties-panel-checkbox">
+              <input class="bio-properties-panel-input" type="checkbox" checked disabled />
+              <span class="bio-properties-panel-label">Checkbox (disabled)</span>
+            </label>
+          </div>
           <div class="bio-properties-panel-entry">
             <div class="bio-properties-panel-feel-entry">
               <label class="bio-properties-panel-label">
