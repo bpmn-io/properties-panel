@@ -224,6 +224,128 @@ describe('<DropdownButton>', function() {
       expect(spy).to.have.been.calledOnce;
     });
 
+
+    it('should focus trigger before calling action', function() {
+
+      // given
+      const spy = sinonSpy(() => document.activeElement);
+      const menuItems = [
+        { entry: 'Click me', action: spy }
+      ];
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }><button>Click</button></DropdownButton>, { container });
+
+      const triggerNode = domQuery('button', rendered.container);
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+      actionNode.focus();
+
+      // when
+      clickInput(actionNode);
+
+      // then
+      expect(document.activeElement).to.equal(triggerNode);
+      expect(spy).to.have.been.calledOnce;
+      expect(spy).to.have.returned(triggerNode);
+    });
+
+
+    it('should focus non-button trigger before calling action', function() {
+
+      // given
+      const spy = sinonSpy(() => document.activeElement);
+      const menuItems = [
+        { entry: 'Click me', action: spy }
+      ];
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }><div class="trigger" tabIndex="0">Click</div></DropdownButton>, { container });
+
+      const triggerNode = domQuery('.trigger', rendered.container);
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+      actionNode.focus();
+
+      // when
+      clickInput(actionNode);
+
+      // then
+      expect(document.activeElement).to.equal(triggerNode);
+      expect(spy).to.have.returned(triggerNode);
+    });
+
+
+    it('should not move focus if menu is not focused', function() {
+
+      // given
+      const spy = sinonSpy(() => document.activeElement);
+      const menuItems = [
+        { entry: 'Click me', action: spy }
+      ];
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }><button>Click</button></DropdownButton>, { container });
+
+      const triggerNode = domQuery('button', rendered.container);
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      triggerNode.blur();
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+
+      // when
+      clickInput(actionNode);
+
+      // then
+      expect(spy).to.have.been.calledOnce;
+      expect(spy).not.to.have.returned(triggerNode);
+      expect(document.activeElement).not.to.equal(triggerNode);
+    });
+
+
+    it('should restore trigger focus after closing dialog opened by action', function() {
+
+      // given
+      const menuItems = [
+        { entry: 'Review changes', action: () => dialogNode.showModal() }
+      ];
+      const rendered = render(
+        <>
+          <DropdownButton menuItems={ menuItems }><button>Click</button></DropdownButton>
+          <dialog>
+            <button onClick={ () => dialogNode.close() }>Cancel</button>
+          </dialog>
+        </>, { container });
+
+      const triggerNode = domQuery('button', rendered.container);
+      const dialogNode = domQuery('dialog', rendered.container);
+      const cancelNode = domQuery('button', dialogNode);
+
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+      actionNode.focus();
+      clickInput(actionNode);
+
+      expect(dialogNode.open).to.be.true;
+      expect(document.activeElement).to.equal(cancelNode);
+
+      // when
+      clickInput(cancelNode);
+
+      // then
+      expect(dialogNode.open).to.be.false;
+      expect(document.activeElement).to.equal(triggerNode);
+    });
+
   });
 
 
