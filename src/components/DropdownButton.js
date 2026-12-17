@@ -25,6 +25,9 @@ export function DropdownButton(props) {
   const dropdownRef = useRef(null);
   const menuRef = useRef(null);
 
+  // element that had focus when the menu was opened (usually the trigger)
+  const triggerRef = useRef(null);
+
   const [ open, setOpen ] = useState(false);
   const close = () => setOpen(false);
 
@@ -35,6 +38,10 @@ export function DropdownButton(props) {
 
     event.stopPropagation();
 
+    if (!open) {
+      triggerRef.current = getFocusedTrigger();
+    }
+
     setOpen(open => !open);
   }
 
@@ -43,10 +50,44 @@ export function DropdownButton(props) {
 
     close();
 
-    // Let dialogs opened by the action restore focus to the trigger.
-    dropdownRef.current.querySelector('button')?.focus();
+    // Move focus back to the trigger before the action runs, so that
+    // dialogs opened by the action restore focus to it once closed.
+    restoreFocus();
 
     action();
+  }
+
+  /**
+   * Return the focused element if it is part of the trigger
+   * (inside the dropdown, but not inside the menu).
+   *
+   * @returns {Element|null}
+   */
+  function getFocusedTrigger() {
+    const { activeElement } = document;
+
+    if (
+      dropdownRef.current.contains(activeElement) &&
+      !menuRef.current.contains(activeElement)
+    ) {
+      return activeElement;
+    }
+
+    return null;
+  }
+
+  /**
+   * The menu is about to be hidden. If it holds focus, move focus back
+   * to the trigger, so it does not fall back to <body>.
+   */
+  function restoreFocus() {
+    const trigger = triggerRef.current;
+
+    triggerRef.current = null;
+
+    if (trigger && trigger.isConnected && menuRef.current.contains(document.activeElement)) {
+      trigger.focus();
+    }
   }
 
   useGlobalClick([ dropdownRef.current ], () => close());

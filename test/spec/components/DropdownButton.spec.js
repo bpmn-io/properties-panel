@@ -236,6 +236,7 @@ describe('<DropdownButton>', function() {
         <DropdownButton menuItems={ menuItems }><button>Click</button></DropdownButton>, { container });
 
       const triggerNode = domQuery('button', rendered.container);
+      triggerNode.focus();
       clickInput(triggerNode);
 
       const actionNode = domQuery(
@@ -249,6 +250,62 @@ describe('<DropdownButton>', function() {
       expect(document.activeElement).to.equal(triggerNode);
       expect(spy).to.have.been.calledOnce;
       expect(spy).to.have.returned(triggerNode);
+    });
+
+
+    it('should focus non-button trigger before calling action', function() {
+
+      // given
+      const spy = sinonSpy(() => document.activeElement);
+      const menuItems = [
+        { entry: 'Click me', action: spy }
+      ];
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }><div class="trigger" tabIndex="0">Click</div></DropdownButton>, { container });
+
+      const triggerNode = domQuery('.trigger', rendered.container);
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+      actionNode.focus();
+
+      // when
+      clickInput(actionNode);
+
+      // then
+      expect(document.activeElement).to.equal(triggerNode);
+      expect(spy).to.have.returned(triggerNode);
+    });
+
+
+    it('should not move focus if menu is not focused', function() {
+
+      // given
+      const spy = sinonSpy(() => document.activeElement);
+      const menuItems = [
+        { entry: 'Click me', action: spy }
+      ];
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }><button>Click</button></DropdownButton>, { container });
+
+      const triggerNode = domQuery('button', rendered.container);
+      triggerNode.focus();
+      clickInput(triggerNode);
+
+      triggerNode.blur();
+
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+
+      // when
+      clickInput(actionNode);
+
+      // then
+      expect(spy).to.have.been.calledOnce;
+      expect(spy).not.to.have.returned(triggerNode);
+      expect(document.activeElement).not.to.equal(triggerNode);
     });
 
 
