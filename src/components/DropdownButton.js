@@ -92,6 +92,22 @@ export function DropdownButton(props) {
 
   useGlobalClick([ dropdownRef.current ], () => close());
 
+  // render menu in the top layer, so it is neither clipped by
+  // scroll containers nor covered by surrounding UI
+  useEffect(() => {
+    const menu = menuRef.current;
+
+    if (open) {
+      menu.showPopover();
+    }
+
+    return () => {
+      if (menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    };
+  }, [ open ]);
+
   return (
     <div
       class={ classnames('bio-properties-panel-dropdown-button', { open }, className) }
@@ -99,7 +115,7 @@ export function DropdownButton(props) {
       ref={ dropdownRef }
     >
       { children }
-      <div class="bio-properties-panel-dropdown-button__menu" ref={ menuRef }>
+      <div class="bio-properties-panel-dropdown-button__menu" popover="manual" ref={ menuRef }>
         { menuItems.map((item, index) => (
           <MenuItem onClick={ onActionClick } item={ item } key={ index } />
         )) }
