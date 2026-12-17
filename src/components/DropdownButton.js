@@ -42,6 +42,10 @@ export function DropdownButton(props) {
     event.stopPropagation();
 
     close();
+
+    // Let dialogs opened by the action restore focus to the trigger.
+    dropdownRef.current.querySelector('button')?.focus();
+
     action();
   }
 
