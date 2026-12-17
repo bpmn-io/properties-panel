@@ -13,16 +13,16 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
     - name: Use Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     - name: Install dependencies
       run: npm ci
     - name: Setup project
-      uses: bpmn-io/actions/setup@latest
+      uses: bpmn-io/actions/setup@744ad0d19be50c8e659d9d268e96e5acfe7fbaba # latest
     - name: Build (with coverage)
       if: runner.os == 'Linux'
       env:
@@ -36,7 +36,7 @@ jobs:
       run: npm run all
     - name: Upload coverage
       if: runner.os == 'Linux'
-      uses: codecov/codecov-action@v6
+      uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v6
       with:
         fail_ci_if_error: true
       env:
