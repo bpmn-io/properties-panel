@@ -29,6 +29,7 @@ import { FeelIndicator } from './FeelIndicator';
 import FeelIcon from './FeelIcon';
 
 import { EventContext, FeelLanguageContext } from '../../../context';
+import { isUneditedMultilineValue } from '../../util/inputUtils';
 import { isCmdWithChar } from '../../util/keyboardUtils';
 
 import translateFallback from '../../util/translateFallback';
@@ -171,7 +172,11 @@ function FeelTextfield(props) {
     if (e.target.type === 'checkbox') {
       setAndCommitValue(e.target.checked);
     } else {
-      const trimmedValue = e.target.value.trim();
+
+      // keep line breaks the input cannot show, trim what the user edited
+      const trimmedValue = isUneditedMultilineValue(e.target, localValue)
+        ? localValue
+        : e.target.value.trim();
 
       if (trimmedValue !== localValue) {
 

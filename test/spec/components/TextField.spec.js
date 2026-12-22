@@ -136,6 +136,80 @@ describe('<TextField>', function() {
   });
 
 
+  it('should keep line breaks on blur without edit', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => 'foo\nbar',
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    input.focus();
+    input.blur();
+
+    // then
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should keep line breaks of pasted text on blur (debounce)', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => '',
+      setValue: setValueSpy,
+      debounce: fn => debounce(fn, 50)
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(async () => {
+      input.focus();
+      input.dispatchEvent(createPasteEvent('foo\nbar'));
+    });
+
+    input.blur();
+
+    // then
+    expect(setValueSpy).to.have.been.calledOnceWith('foo\nbar');
+  });
+
+
+  it('should commit edited multiline value on blur', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => 'foo\nbar',
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(async () => {
+      input.focus();
+      changeInput(input, 'foobar baz');
+      input.blur();
+    });
+
+    // then
+    expect(setValueSpy).to.have.been.calledWith('foobar baz');
+  });
+
+
   it('should set undefined on blur when trimmed value is empty', async function() {
 
     // given

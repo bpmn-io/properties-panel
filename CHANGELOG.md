@@ -6,6 +6,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: keep line breaks of unedited values when single-line inputs blur
 * `FIX`: restore focus to dropdown trigger after menu action ([#580](https://github.com/bpmn-io/properties-panel/issues/580))
 
 ## 3.62.0

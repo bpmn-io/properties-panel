@@ -19,6 +19,7 @@ import {
   useShowEntryEvent,
   useStaticCallback
 } from '../../hooks';
+import { isUneditedMultilineValue } from '../util/inputUtils';
 import { isCmdWithChar } from '../util/keyboardUtils';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
@@ -54,12 +55,16 @@ function Textfield(props) {
   const handleInput = useDebounce(onInput, debounce);
 
   const handleOnBlur = e => {
-    const trimmedValue = e.target.value.trim();
 
-    // trim and commit on blur
+    // keep line breaks the input cannot show, trim what the user edited
+    const newValue = isUneditedMultilineValue(e.target, localValue)
+      ? localValue
+      : e.target.value.trim();
+
+    // commit on blur
     handleInput.cancel?.();
-    onInput(trimmedValue);
-    setLocalValue(trimmedValue);
+    onInput(newValue);
+    setLocalValue(newValue);
 
     if (onBlur) {
       onBlur(e);

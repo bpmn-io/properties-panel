@@ -127,6 +127,29 @@ describe('<FeelEntry>', function() {
     });
 
 
+    it('should keep line breaks on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+      const result = createFeelField({
+        container,
+        getValue: () => 'foo\nbar',
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
     it('should set undefined on blur when trimmed value is empty', async function() {
 
       // given
