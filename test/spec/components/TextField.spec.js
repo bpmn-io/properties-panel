@@ -136,15 +136,15 @@ describe('<TextField>', function() {
   });
 
 
-  it('should set undefined on blur when trimmed value is empty', async function() {
+  it('should keep line breaks on blur without edit', async function() {
 
     // given
     const setValueSpy = sinonSpy();
 
     const result = createTextField({
       container,
-      getValue: () => '    ',
-      setValue: setValueSpy,
+      getValue: () => 'foo\nbar',
+      setValue: setValueSpy
     });
 
     const input = domQuery('.bio-properties-panel-input', result.container);
@@ -154,7 +154,168 @@ describe('<TextField>', function() {
     input.blur();
 
     // then
-    expect(setValueSpy).to.have.been.calledOnceWith(undefined);
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should keep line breaks of pasted text on blur (debounce)', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => '',
+      setValue: setValueSpy,
+      debounce: fn => debounce(fn, 50)
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(async () => {
+      input.focus();
+      input.dispatchEvent(createPasteEvent('foo\nbar'));
+    });
+
+    input.blur();
+
+    // then
+    expect(setValueSpy).to.have.been.calledOnceWith('foo\nbar');
+  });
+
+
+  it('should commit edited multiline value on blur', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => 'foo\nbar',
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(async () => {
+      input.focus();
+      changeInput(input, 'foobar baz');
+      input.blur();
+    });
+
+    // then
+    expect(setValueSpy).to.have.been.calledWith('foobar baz');
+  });
+
+
+  it('should keep whitespace on blur without edit', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => '  foo  ',
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(() => {
+      input.focus();
+      input.blur();
+    });
+
+    // then
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should not commit if removed while focused without edit', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+    let value = 'foo';
+
+    const result = createTextField({
+      container,
+      getValue: () => value,
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    await act(() => input.focus());
+
+    // when
+    value = undefined;
+    result.unmount();
+
+    // then
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should not commit on blur after external change', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+    let value = ' foo ';
+
+    const options = {
+      container,
+      getValue: () => value,
+      setValue: newValue => {
+        value = newValue;
+        setValueSpy(newValue);
+      }
+    };
+
+    const result = createTextField(options);
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    await act(() => {
+      input.focus();
+      changeInput(input, 'bar');
+    });
+
+    await act(() => createTextField(options, result.rerender));
+
+    // when
+    value = ' foo ';
+    await act(() => createTextField(options, result.rerender));
+    await act(() => input.blur());
+
+    // then
+    expect(setValueSpy).to.have.been.calledOnceWith('bar');
+    expect(value).to.equal(' foo ');
+  });
+
+
+  it('should set undefined on blur when trimmed value is empty', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => 'foo',
+      setValue: setValueSpy,
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    input.focus();
+    changeInput(input, '    ');
+    input.blur();
+
+    // then
+    expect(setValueSpy).to.have.been.calledWith(undefined);
   });
 
 
