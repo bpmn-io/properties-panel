@@ -5,6 +5,7 @@ import Tooltip from './Tooltip';
 import {
   useCallback,
   useEffect,
+  useRef,
   useState
 } from 'preact/hooks';
 
@@ -19,7 +20,6 @@ import {
   useShowEntryEvent,
   useStaticCallback
 } from '../../hooks';
-import { isUneditedMultilineValue } from '../util/inputUtils';
 import { isCmdWithChar } from '../util/keyboardUtils';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
@@ -44,6 +44,9 @@ function Textfield(props) {
 
   const ref = useShowEntryEvent(id);
 
+  // what the user entered since the last blur, <undefined> if nothing
+  const editedValueRef = useRef();
+
   const onInput = useCallback(newValue => {
     const newModelValue = newValue === '' ? undefined : newValue;
     commitValue(newModelValue);
@@ -55,16 +58,17 @@ function Textfield(props) {
   const handleInput = useDebounce(onInput, debounce);
 
   const handleOnBlur = e => {
+    const editedValue = editedValueRef.current;
 
-    // keep line breaks the input cannot show, trim what the user edited
-    const newValue = isUneditedMultilineValue(e.target, localValue)
-      ? localValue
-      : e.target.value.trim();
+    // trim and commit on blur, but only what the user edited
+    if (editedValue !== undefined) {
+      const trimmedValue = editedValue.trim();
 
-    // commit on blur
-    handleInput.cancel?.();
-    onInput(newValue);
-    setLocalValue(newValue);
+      editedValueRef.current = undefined;
+      handleInput.cancel?.();
+      onInput(trimmedValue);
+      setLocalValue(trimmedValue);
+    }
 
     if (onBlur) {
       onBlur(e);
@@ -80,6 +84,7 @@ function Textfield(props) {
     if (isFieldEmpty || isAllSelected) {
       const trimmedValue = e.clipboardData.getData('text').trim();
 
+      editedValueRef.current = trimmedValue;
       setLocalValue(trimmedValue);
       handleInput(trimmedValue);
 
@@ -98,6 +103,7 @@ function Textfield(props) {
   };
 
   const handleLocalInput = e => {
+    editedValueRef.current = e.target.value;
 
     if (e.target.value === localValue) {
       return;
@@ -112,6 +118,8 @@ function Textfield(props) {
       return;
     }
 
+    // external change overrides what the user entered
+    editedValueRef.current = undefined;
     setLocalValue(value);
   }, [ value ]);
 

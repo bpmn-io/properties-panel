@@ -6,7 +6,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 
 ___Note:__ Yet to be released changes appear here._
 
-* `FIX`: keep line breaks of unedited values when single-line inputs blur
+* `FIX`: commit fields on blur only if edited ([#586](https://github.com/bpmn-io/properties-panel/pull/586))
 * `FIX`: restore focus to dropdown trigger after menu action ([#580](https://github.com/bpmn-io/properties-panel/issues/580))
 
 ## 3.62.0

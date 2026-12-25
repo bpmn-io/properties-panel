@@ -29,7 +29,6 @@ import { FeelIndicator } from './FeelIndicator';
 import FeelIcon from './FeelIcon';
 
 import { EventContext, FeelLanguageContext } from '../../../context';
-import { isUneditedMultilineValue } from '../../util/inputUtils';
 import { isCmdWithChar } from '../../util/keyboardUtils';
 
 import translateFallback from '../../util/translateFallback';
@@ -95,6 +94,9 @@ function FeelTextfield(props) {
   const editorRef = useShowEntryEvent(id);
   const containerRef = useRef();
 
+  // whether the user edited the field since the last commit or blur
+  const editedRef = useRef(false);
+
   const onInput = useCallback(newValue => {
 
     // we don't commit empty FEEL expressions,
@@ -133,6 +135,7 @@ function FeelTextfield(props) {
 
     // cancel any pending debounced value
     handleInput.cancel?.();
+    editedRef.current = false;
     setLocalValue(newValue);
     onInput(newValue);
   };
@@ -169,14 +172,14 @@ function FeelTextfield(props) {
   };
 
   const handleOptionalInputOnBlur = (e) => {
-    if (e.target.type === 'checkbox') {
-      setAndCommitValue(e.target.checked);
-    } else {
+    const edited = editedRef.current;
+    editedRef.current = false;
 
-      // keep line breaks the input cannot show, trim what the user edited
-      const trimmedValue = isUneditedMultilineValue(e.target, localValue)
-        ? localValue
-        : e.target.value.trim();
+    // commit on blur, but only what the user edited
+    if (edited && e.target.type === 'checkbox') {
+      setAndCommitValue(e.target.checked);
+    } else if (edited) {
+      const trimmedValue = e.target.value.trim();
 
       if (trimmedValue !== localValue) {
 
@@ -232,6 +235,9 @@ function FeelTextfield(props) {
   const applyPopupDraft = useStaticCallback((newValue) => {
     if (newValue !== localValue) {
       setAndCommitValue(newValue);
+
+      // trim popup input once the field blurs
+      editedRef.current = true;
     }
   });
 
@@ -289,6 +295,9 @@ function FeelTextfield(props) {
     if (value === localValue) {
       return;
     }
+
+    // external change overrides what the user entered
+    editedRef.current = false;
 
     // External value change removed content => keep FEEL configuration
     if (!value) {
@@ -380,7 +389,11 @@ function FeelTextfield(props) {
         />
       </label>
 
-      <div class="bio-properties-panel-feel-container" ref={ containerRef }>
+      <div
+        class="bio-properties-panel-feel-container"
+        ref={ containerRef }
+        onInput={ () => { editedRef.current = true; } }
+      >
         <FeelIndicator
           active={ feelActive }
           disabled={ !isFeelOptional(feel) || disabled }

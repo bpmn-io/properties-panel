@@ -210,6 +210,92 @@ describe('<TextField>', function() {
   });
 
 
+  it('should keep whitespace on blur without edit', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+
+    const result = createTextField({
+      container,
+      getValue: () => '  foo  ',
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    // when
+    await act(() => {
+      input.focus();
+      input.blur();
+    });
+
+    // then
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should not commit if removed while focused without edit', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+    let value = 'foo';
+
+    const result = createTextField({
+      container,
+      getValue: () => value,
+      setValue: setValueSpy
+    });
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    await act(() => input.focus());
+
+    // when
+    value = undefined;
+    result.unmount();
+
+    // then
+    expect(setValueSpy).not.to.have.been.called;
+  });
+
+
+  it('should not commit on blur after external change', async function() {
+
+    // given
+    const setValueSpy = sinonSpy();
+    let value = ' foo ';
+
+    const options = {
+      container,
+      getValue: () => value,
+      setValue: newValue => {
+        value = newValue;
+        setValueSpy(newValue);
+      }
+    };
+
+    const result = createTextField(options);
+
+    const input = domQuery('.bio-properties-panel-input', result.container);
+
+    await act(() => {
+      input.focus();
+      changeInput(input, 'bar');
+    });
+
+    await act(() => createTextField(options, result.rerender));
+
+    // when
+    value = ' foo ';
+    await act(() => createTextField(options, result.rerender));
+    await act(() => input.blur());
+
+    // then
+    expect(setValueSpy).to.have.been.calledOnceWith('bar');
+    expect(value).to.equal(' foo ');
+  });
+
+
   it('should set undefined on blur when trimmed value is empty', async function() {
 
     // given
@@ -217,7 +303,7 @@ describe('<TextField>', function() {
 
     const result = createTextField({
       container,
-      getValue: () => '    ',
+      getValue: () => 'foo',
       setValue: setValueSpy,
     });
 
@@ -225,10 +311,11 @@ describe('<TextField>', function() {
 
     // when
     input.focus();
+    changeInput(input, '    ');
     input.blur();
 
     // then
-    expect(setValueSpy).to.have.been.calledOnceWith(undefined);
+    expect(setValueSpy).to.have.been.calledWith(undefined);
   });
 
 
