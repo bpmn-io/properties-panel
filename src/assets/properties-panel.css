@@ -1253,21 +1253,25 @@ textarea.bio-properties-panel-input.auto-resize {
 .bio-properties-panel-dropdown-button {
   position: relative;
 
+  anchor-name: --bio-properties-panel-dropdown-button;
+  anchor-scope: --bio-properties-panel-dropdown-button;
+
   --dropdown-button-margin: 5px;
 }
 
-.bio-properties-panel-dropdown-button:not(.open) .bio-properties-panel-dropdown-button__menu {
-  display: none;
-}
-
 .bio-properties-panel-dropdown-button__menu {
-  min-width: calc(100% - var(--dropdown-button-margin) * 2);
+  min-width: calc(anchor-size(width) - var(--dropdown-button-margin) * 2);
   max-width: 240px;
 
-  position: absolute;
-  top: calc(100% - var(--dropdown-button-margin));
-  right: var(--dropdown-button-margin);
-  z-index: 101;
+  position-anchor: --bio-properties-panel-dropdown-button;
+  inset: auto;
+  top: calc(anchor(bottom) - var(--dropdown-button-margin));
+  right: calc(anchor(right) + var(--dropdown-button-margin));
+  position-try-fallbacks: flip-block;
+
+  margin: 0;
+  border: none;
+  color: inherit;
 
   background-color: var(--dropdown-item-background-color);
 

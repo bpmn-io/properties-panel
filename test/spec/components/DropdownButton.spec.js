@@ -200,6 +200,208 @@ describe('<DropdownButton>', function() {
   });
 
 
+  describe('menu', function() {
+
+    const menuItems = [
+      { entry: 'Click me', action() {} }
+    ];
+
+    function getMenu(node) {
+      return domQuery('.bio-properties-panel-dropdown-button__menu', node);
+    }
+
+
+    it('should show menu as popover when opened', function() {
+
+      // given
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }>Click</DropdownButton>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+
+      // assume
+      expect(menuNode.matches(':popover-open')).to.be.false;
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      expect(menuNode.matches(':popover-open')).to.be.true;
+      expect(menuNode.getBoundingClientRect().height).to.be.above(0);
+    });
+
+
+    it('should hide popover when closed', function() {
+
+      // given
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }>Click</DropdownButton>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+
+      clickInput(dropdownButtonNode);
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      expect(menuNode.matches(':popover-open')).to.be.false;
+    });
+
+
+    it('should hide popover when unmounted', function() {
+
+      // given
+      const rendered = render(
+        <DropdownButton menuItems={ menuItems }>Click</DropdownButton>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+
+      clickInput(dropdownButtonNode);
+
+      // when
+      rendered.unmount();
+
+      // then
+      expect(menuNode.matches(':popover-open')).to.be.false;
+    });
+
+
+    it('should align menu with button', function() {
+
+      // given
+      const rendered = render(
+        <div style="position: fixed; top: 0; left: 0; width: 200px">
+          <DropdownButton menuItems={ menuItems }>Click</DropdownButton>
+        </div>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      const buttonBounds = dropdownButtonNode.getBoundingClientRect();
+      const menuBounds = menuNode.getBoundingClientRect();
+
+      expect(menuBounds.right).to.be.closeTo(buttonBounds.right - 5, 1);
+      expect(menuBounds.top).to.be.closeTo(buttonBounds.bottom - 5, 1);
+      expect(menuBounds.width).to.be.at.least(buttonBounds.width - 10);
+    });
+
+
+    it('should NOT be clipped by overflow container', function() {
+
+      // given
+      const rendered = render(
+        <div style="position: fixed; top: 0; left: 0; overflow: hidden; height: 10px">
+          <DropdownButton menuItems={ menuItems }>Click</DropdownButton>
+        </div>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', menuNode);
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      const containerBounds = rendered.container.firstChild.getBoundingClientRect();
+      const actionBounds = actionNode.getBoundingClientRect();
+
+      expect(actionBounds.top).to.be.at.least(containerBounds.bottom);
+
+      expect(document.elementFromPoint(
+        actionBounds.left + actionBounds.width / 2,
+        actionBounds.top + actionBounds.height / 2
+      )).to.equal(actionNode);
+    });
+
+
+    it('should NOT be covered by elements with higher z-index', function() {
+
+      // given
+      const rendered = render(
+        <div style="position: fixed; top: 0; left: 0; width: 200px">
+          <DropdownButton menuItems={ menuItems }>Click</DropdownButton>
+          <div style="position: relative; z-index: 1000; height: 100px; background: red" />
+        </div>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const actionNode = domQuery(
+        '.bio-properties-panel-dropdown-button__menu-item--actionable', rendered.container);
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      const actionBounds = actionNode.getBoundingClientRect();
+
+      expect(document.elementFromPoint(
+        actionBounds.left + actionBounds.width / 2,
+        actionBounds.top + actionBounds.height / 2
+      )).to.equal(actionNode);
+    });
+
+
+    it('should flip upwards if there is no space below', function() {
+
+      // given
+      const rendered = render(
+        <div style="position: fixed; bottom: 0; right: 0; width: 200px">
+          <DropdownButton menuItems={ menuItems }>Click</DropdownButton>
+        </div>, { container });
+
+      const dropdownButtonNode = domQuery('.bio-properties-panel-dropdown-button', rendered.container);
+      const menuNode = getMenu(rendered.container);
+
+      // when
+      clickInput(dropdownButtonNode);
+
+      // then
+      const buttonBounds = dropdownButtonNode.getBoundingClientRect();
+      const menuBounds = menuNode.getBoundingClientRect();
+
+      expect(menuBounds.bottom).to.be.closeTo(buttonBounds.top + 5, 1);
+      expect(menuBounds.bottom).to.be.at.most(window.innerHeight);
+    });
+
+
+    it('should anchor multiple menus to their own button', function() {
+
+      // given
+      const rendered = render(
+        <div style="position: fixed; top: 0; left: 0; display: flex; justify-content: space-between; width: 400px">
+          <DropdownButton class="first" menuItems={ menuItems }>First</DropdownButton>
+          <DropdownButton class="second" menuItems={ menuItems }>Second</DropdownButton>
+        </div>, { container });
+
+      const firstNode = domQuery('.first', rendered.container);
+      const secondNode = domQuery('.second', rendered.container);
+
+      // when
+      clickInput(firstNode);
+
+      // then
+      expect(getMenu(firstNode).getBoundingClientRect().right).to.be.closeTo(
+        firstNode.getBoundingClientRect().right - 5, 1);
+
+      // when
+      clickInput(secondNode);
+
+      // then
+      expect(getMenu(secondNode).getBoundingClientRect().right).to.be.closeTo(
+        secondNode.getBoundingClientRect().right - 5, 1);
+    });
+
+  });
+
+
   describe('action', function() {
 
     it('should call action item is clicked', function() {

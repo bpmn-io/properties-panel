@@ -7,6 +7,7 @@ All notable changes to [`@bpmn-io/properties-panel`](https://github.com/bpmn-io/
 ___Note:__ Yet to be released changes appear here._
 
 * `FIX`: restore focus to dropdown trigger after menu action ([#580](https://github.com/bpmn-io/properties-panel/issues/580))
+* `FIX`: render dropdown menu as popover, so it is not clipped or covered by surrounding UI ([camunda/camunda-modeler#6397](https://github.com/camunda/camunda-modeler/issues/6397))
 
 ## 3.62.0
 
