@@ -59,6 +59,9 @@ function TextArea(props) {
   const localValueRef = useRef(localValue);
   localValueRef.current = localValue;
 
+  // what the user entered since the last blur, <undefined> if nothing
+  const editedValueRef = useRef();
+
   const { eventBus } = useContext(EventContext);
 
   const [ isPopupOpen, setIsPopupOpen ] = useState(false);
@@ -74,6 +77,8 @@ function TextArea(props) {
   const handleInput = useDebounce(onInput, debounce);
 
   const handleLocalInput = e => {
+    editedValueRef.current = e.target.value;
+
     if (e.target.value === localValue) {
       return;
     }
@@ -83,12 +88,17 @@ function TextArea(props) {
   };
 
   const handleOnBlur = e => {
-    const trimmedValue = e.target.value.trim();
+    const editedValue = editedValueRef.current;
 
-    // trim and commit on blur
-    handleInput.cancel?.();
-    onInput(trimmedValue);
-    setLocalValue(trimmedValue);
+    // trim and commit on blur, but only what the user edited
+    if (editedValue !== undefined) {
+      const trimmedValue = editedValue.trim();
+
+      editedValueRef.current = undefined;
+      handleInput.cancel?.();
+      onInput(trimmedValue);
+      setLocalValue(trimmedValue);
+    }
 
     if (onBlur) {
       onBlur(e);
@@ -104,6 +114,7 @@ function TextArea(props) {
     if (isFieldEmpty || isAllSelected) {
       const trimmedValue = e.clipboardData.getData('text').trim();
 
+      editedValueRef.current = trimmedValue;
       setLocalValue(trimmedValue);
       handleInput(trimmedValue);
 
@@ -132,6 +143,7 @@ function TextArea(props) {
       return;
     }
 
+    editedValueRef.current = newValue;
     setLocalValue(newValue);
     handleInput(newValue);
   };
@@ -167,6 +179,8 @@ function TextArea(props) {
       return;
     }
 
+    // external change overrides what the user entered
+    editedValueRef.current = undefined;
     setLocalValue(value);
   }, [ value ]);
 

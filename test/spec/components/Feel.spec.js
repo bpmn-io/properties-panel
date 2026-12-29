@@ -127,6 +127,115 @@ describe('<FeelEntry>', function() {
     });
 
 
+    it('should keep line breaks on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+      const result = createFeelField({
+        container,
+        getValue: () => 'foo\nbar',
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
+    it('should keep whitespace on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+
+      const result = createFeelField({
+        container,
+        getValue: () => '  foo  ',
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
+    it('should not commit if removed while focused without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+      let value = 'foo';
+
+      const result = createFeelField({
+        container,
+        getValue: () => value,
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      await act(() => input.focus());
+
+      // when
+      value = undefined;
+      result.unmount();
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
+    it('should not commit on blur after external change', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+      let value = ' foo ';
+
+      const options = {
+        container,
+        getValue: () => value,
+        setValue: newValue => {
+          value = newValue;
+          setValueSpy(newValue);
+        }
+      };
+
+      const result = createFeelField(options);
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      await act(() => {
+        input.focus();
+        changeInput(input, 'bar');
+      });
+
+      await act(() => createFeelField(options, result.rerender));
+
+      // when
+      value = ' foo ';
+      await act(() => createFeelField(options, result.rerender));
+      await act(() => input.blur());
+
+      // then
+      expect(setValueSpy).to.have.been.calledOnceWith('bar');
+      expect(value).to.equal(' foo ');
+    });
+
+
     it('should set undefined on blur when trimmed value is empty', async function() {
 
       // given
@@ -141,10 +250,11 @@ describe('<FeelEntry>', function() {
 
       // when
       input.focus();
+      changeInput(input, '    ');
       input.blur();
 
       // then
-      expect(setValueSpy).to.have.been.calledOnceWith(undefined);
+      expect(setValueSpy).to.have.been.calledWith(undefined);
     });
 
 
@@ -1252,6 +1362,56 @@ describe('<FeelEntry>', function() {
     });
 
 
+    it('should keep non-numeric value on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+
+      const result = createFeelNumber({
+        container,
+        feel: 'optional',
+        getValue: () => '${secrets.limit}',
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
+    it('should commit pending edit on blur (debounce)', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+
+      const result = createFeelNumber({
+        container,
+        feel: 'optional',
+        getValue: () => undefined,
+        setValue: setValueSpy,
+        debounce: fn => debounce(fn, 50)
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      input.focus();
+      changeInput(input, '20');
+      input.blur();
+
+      // then
+      expect(setValueSpy).to.have.been.calledOnce;
+    });
+
+
     it('should update', function() {
 
       // given
@@ -1845,6 +2005,30 @@ describe('<FeelEntry>', function() {
     });
 
 
+    it('should keep whitespace on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+
+      const result = createFeelTextArea({
+        container,
+        getValue: () => '  foo\r\nbar  ',
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
+    });
+
+
     it('should set undefined on blur when trimmed value is empty', async function() {
 
       // given
@@ -1860,10 +2044,11 @@ describe('<FeelEntry>', function() {
 
       // when
       input.focus();
+      changeInput(input, '    ');
       input.blur();
 
       // then
-      expect(setValueSpy).to.have.been.calledOnceWith(undefined);
+      expect(setValueSpy).to.have.been.calledWith(undefined);
     });
 
 
@@ -2531,6 +2716,30 @@ describe('<FeelEntry>', function() {
 
       // then
       expect(updateSpy).to.have.been.calledOnceWith(true);
+    });
+
+
+    it('should not commit on blur without edit', async function() {
+
+      // given
+      const setValueSpy = sinonSpy();
+
+      const result = createFeelCheckbox({
+        container,
+        getValue: () => undefined,
+        setValue: setValueSpy
+      });
+
+      const input = domQuery('.bio-properties-panel-input', result.container);
+
+      // when
+      await act(() => {
+        input.focus();
+        input.blur();
+      });
+
+      // then
+      expect(setValueSpy).not.to.have.been.called;
     });
 
 
